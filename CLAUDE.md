@@ -2,47 +2,30 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Commands, content directories and basic gotchas are in AGENTS.md:
+Commands and content recipes are in AGENTS.md:
 
 @AGENTS.md
 
-## Additional commands
-
-The dev server runs at `http://localhost:8080` with live reload. There is no test suite; check changes with a build and the rendered page.
-
-```bash
-# One-off build in Docker, without local Ruby
-docker compose run --rm --entrypoint "" jekyll bash -c "bundle install && bundle exec jekyll build"
-
-# Format a single file
-npx prettier --write _projects/foo.md
-```
-
-- `npx prettier . --check` already fails on several files, and no CI workflow enforces it. Format only the files you touch.
-- Avoid `bin/deploy`: it force-pushes `gh-pages` and deletes everything in the working directory except `_site`, `.git`, `CNAME` and `.gitignore`, including gitignored files. Deploy by pushing to `master`.
-
 ## Architecture
 
-**Config drives rendering.** `_config.yml` holds site-wide feature flags (`enable_*`), social links, collections, scholar settings, and CDN URLs, versions and SRI hashes under `third_party_libraries`. Templates read these through `site.*`. When bumping a library version, update its `integrity` hashes too, or browsers will block it.
+- **Content** lives in `src/content/` and is validated by `src/content.config.ts`. Pages read it through `src/lib/content.ts`, which also defines sorting, URLs and the year, tag and category archives.
+- **Site settings** (navigation, contact links, analytics, comments, GitHub repositories, homepage tools) are in `src/data/site.ts`. The CV page renders `src/data/resume.json`, in JSON Resume format.
+- **URLs are a contract.** They match the former Jekyll site, including `/feed.xml` and `/sitemap.xml`. `src/pages/sitemap.xml.ts` is written by hand, so add new top-level pages there.
+- **GitHub page:** `src/lib/github.ts` fetches live data during the build and falls back to `src/data/github.json`. Visitors never call the API.
+- **Images:** `src/lib/images.ts` loads project screenshots by path. Full-screen Mac screenshots (3456x2234) get a `menu-bar` class that crops the black strip at the top.
+- **Comments** (Giscus) match threads by page title, so renaming a post with comments detaches its thread.
 
-**Page assembly.** Most layouts wrap `_layouts/default.liquid`, which includes `head.liquid` and every `_includes/scripts/*.liquid`. Each script include decides for itself whether to emit anything, based on site flags or page front matter. A new JS feature usually needs its CSS in `head.liquid`, a script include, and a library entry in `_config.yml`.
+## Design
 
-Front matter that loads optional libraries: `images.compare`, `images.slider`, `chart.chartjs`, `chart.echarts`, `chart.vega_lite`, `mermaid.enabled`, `map`, `code_diff`, `tikzjax`, `pseudocode`, `pretty_table`, `toc.sidebar`, `toc.beginning`. Without the matching flag, the markup renders but does nothing.
+The theme is day and night. The homepage hero splits a world map of `src/data/places.json` at a draggable line, and the theme switch moves that line. The same yellow line appears on light/dark project covers and sliders. Use it only where something is really compared.
 
-**CV.** `/cv/` renders `assets/json/resume.json` (loaded into `site.data.resume` by jekyll-get-json), with sections chosen by `jsonresume` in `_config.yml`. `_data/cv.yml` is only a fallback when no resume data exists and still holds the theme's Einstein sample, so edit `resume.json` even though the README points to `cv.yml`.
+- Colours are CSS variables at the top of `src/styles/global.css`, set for light and for `[data-theme="dark"]`. The hero keeps its own fixed day and night colours.
+- The single typeface is Fixel Display, from the Ukrainian company MacPaw.
+- No UI framework: plain CSS and small scripts inside components. Everything must work with the keyboard, without JavaScript, and with reduced motion.
+- `ProjectCard` renders a script next to its `<article>`, so grid rules use `:nth-of-type`, not `:nth-child`.
 
-**Projects.** `_pages/projects.md` lists only the categories in its `display_categories` (currently `work`), sorted by ascending `importance`. A project with any other `category` gets a page but no card. Project screenshots live in `assets/img/<project>/`.
+## Deployment
 
-**Images.** Use `{% include figure.liquid path="assets/img/..." %}`. It references `-480`, `-800` and `-1400` `.webp` variants that jekyll-imagemagick generates at build time; do not create or commit them.
+`.github/workflows/deploy.yml` builds, checks and publishes `dist/` to the `gh-pages` branch on every push to `master`, and weekly to refresh the GitHub page. Pull requests are built but not published. Pushes that change only Markdown files in the repository root do not deploy.
 
-**Navigation.** The navbar is built from `_pages/` front matter: `nav: true` and `nav_order`.
-
-**Styling.** `assets/css/main.scss` imports the `_sass/` partials and is itself processed by Liquid. Light and dark colors are CSS variables in `_sass/_themes.scss`. Production CSS goes through PurgeCSS, so a class that appears only in strings built at runtime can be stripped in production while working locally.
-
-**Theme leftovers.** Many posts, news items, `_bibliography/papers.bib` and pages are al-folio demo content. Hidden ones use `published: false` or `nav: false`. `CUSTOMIZE.md`, `FAQ.md` and `INSTALL.md` are upstream docs, useful for theme features but not specific to this site.
-
-## CI details
-
-- `deploy.yml` has a path filter: pushes that change only `.scss`, `.bib`, `.rb` or `Gemfile` outside `assets/` do not deploy. Trigger the workflow manually (`workflow_dispatch`) in that case.
-- `main.yml` runs monthly to sync changes from upstream `alshedivat/al-folio`.
-- Root-level Markdown files are copied into the public site unless listed under `exclude` in `_config.yml`, as this file and `AGENTS.md` are.
+The previous Jekyll site is kept at the git tag `jekyll-final`.

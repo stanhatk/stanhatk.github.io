@@ -1,0 +1,30 @@
+---
+import { getImage, Picture } from "astro:assets";
+import { hasMenuBar, projectImage } from "../lib/images";
+
+interface Props {
+  /** [path under src/assets/projects, short description] */
+  images: [string, string][];
+  caption?: string;
+}
+const { images, caption } = Astro.props;
+const items = await Promise.all(
+  images.map(async ([path, alt]) => {
+    const src = await projectImage(path);
+    const full = await getImage({ src, width: Math.min(2400, src.width), format: "webp" });
+    return { src, alt: alt.charAt(0).toUpperCase() + alt.slice(1), full: full.src };
+  }),
+);
+const sizes = items.length === 1 ? "(min-width: 76rem) 72rem, 100vw" : `(min-width: 48rem) ${Math.round(72 / Math.min(items.length, 3))}rem, 100vw`;
+---
+
+<figure class="gallery" data-count={Math.min(items.length, 4)}>
+  <div class="shots">
+    {items.map(({ src, alt, full }) => (
+      <a class:list={["shot", { "menu-bar": hasMenuBar(src) }]} href={full} data-lightbox>
+        <Picture src={src} alt={alt} widths={[480, 800, 1200, 1600]} sizes={sizes} formats={["avif"]} fallbackFormat="webp" />
+      </a>
+    ))}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

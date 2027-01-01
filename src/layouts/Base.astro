@@ -1,0 +1,136 @@
+---
+import "@fontsource/fixel-display/latin-400.css";
+import "@fontsource/fixel-display/latin-600.css";
+import "@fontsource/fixel-display/latin-800.css";
+import "../styles/global.css";
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import { nav, site, social } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+  type?: "website" | "article";
+  progress?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description = site.description, image = portrait, type = "website", progress = false, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Full-stack software engineer`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const preview = await getImage({ src: image, width: 1200, format: "jpg" });
+const previewUrl = new URL(preview.src, Astro.site).href;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: Astro.site?.href,
+  jobTitle: "Full-stack software engineer",
+  sameAs: social.filter((s) => s.href.startsWith("https://") && s.label !== "WhatsApp").map((s) => s.href),
+};
+
+// Loads only on the live domain, so previews and local builds are not counted.
+const analytics = `if (location.hostname === "${Astro.site?.hostname}") {
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "${site.googleAnalytics}");
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=${site.googleAnalytics}";
+  document.head.append(tag);
+}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="google-site-verification" content={site.googleSiteVerification} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={previewUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}: Journal`} href="/feed.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline>
+      // Runs before paint so the page never flashes the wrong theme.
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch {}
+        const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : system;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    {progress && <div class="progress" aria-hidden="true" />}
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="/">
+          {site.name}
+        </a>
+        <nav aria-label="Main">
+          {nav.map(({ label, href }) => (
+            <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Feel free to reach me anywhere.</p>
+        <ul>
+          {social.map(({ label, href }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+        <small>
+          © {new Date().getFullYear()} {site.name}
+        </small>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      document.querySelector(".theme-toggle")?.addEventListener("click", () => {
+        const theme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = theme;
+        try {
+          localStorage.setItem("theme", theme);
+        } catch {}
+        document.dispatchEvent(new CustomEvent("themechange", { detail: theme }));
+      });
+    </script>
+    {import.meta.env.PROD && <script is:inline set:html={analytics} />}
+  </body>
+</html>

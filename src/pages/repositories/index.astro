@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../lib/content";
+import { getGitHubData } from "../../lib/github";
+
+const { profile, repos } = await getGitHubData();
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const intro = `${count(profile.repos, "public repository", "public repositories")} and ${count(profile.followers, "follower", "followers")}, on GitHub since ${new Date(profile.since).getUTCFullYear()}.`;
+---
+
+<Base title="GitHub" description="GitHub profile and favourite repositories of Stan Hatko.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>GitHub</h1>
+      <p>{intro}</p>
+      <div class="links">
+        <a class="button" href={profile.url}>
+          Open @{profile.name} on GitHub
+        </a>
+      </div>
+    </header>
+    <h2>Favourite repositories</h2>
+    <ul class="repos">
+      {repos.map((repo) => (
+        <li data-language={repo.language}>
+          <a href={repo.url}>
+            <h3>{repo.name}</h3>
+            <p>{repo.description}</p>
+          </a>
+          <dl>
+            {repo.language && (
+              <div>
+                <dt>Language</dt>
+                <dd>{repo.language}</dd>
+              </div>
+            )}
+            {repo.stars > 0 && (
+              <div>
+                <dt>Stars</dt>
+                <dd>{repo.stars}</dd>
+              </div>
+            )}
+            {repo.forks > 0 && (
+              <div>
+                <dt>Forks</dt>
+                <dd>{repo.forks}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Last update</dt>
+              <dd>{formatDate(new Date(repo.updated))}</dd>
+            </div>
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Archive from "../../../layouts/Archive.astro";
+import { getArchives } from "../../../lib/content";
+
+export async function getStaticPaths() {
+  const archives = await getArchives();
+  return archives.flatMap(({ url, title, posts }) => {
+    const match = url.match(/^\/blog\/tag\/(.+)\/$/);
+    return match ? [{ params: { tag: match[1] }, props: { title, posts } }] : [];
+  });
+}
+---
+
+<Archive {...Astro.props} />

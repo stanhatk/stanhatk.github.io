@@ -1,0 +1,66 @@
+---
+import ProjectCard from "../../components/ProjectCard.astro";
+import Base from "../../layouts/Base.astro";
+import { getProjects, unique } from "../../lib/content";
+
+const projects = await getProjects();
+const allTags = projects.flatMap((p) => p.data.tags);
+// Only technologies shared by at least two projects are worth filtering by.
+const tags = unique(allTags).filter((tag) => allTags.filter((t) => t === tag).length > 1);
+---
+
+<Base title="Portfolio" description="Web apps, platforms and APIs built by Stan Hatko.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Portfolio</h1>
+      <p>A growing collection of my projects.</p>
+    </header>
+    <div class="filters" role="group" aria-label="Filter projects by technology">
+      <button type="button" aria-pressed="true" data-tag="">
+        All
+      </button>
+      {tags.map((tag) => (
+        <button type="button" aria-pressed="false" data-tag={tag}>
+          {tag}
+        </button>
+      ))}
+    </div>
+    <noscript>
+      <style is:inline>
+        .filters {
+          display: none;
+        }
+      </style>
+    </noscript>
+    <p class="sr-only" role="status"></p>
+    <h2 class="sr-only">Projects</h2>
+    <div class="bento">
+      {projects.map((project, i) => (
+        <ProjectCard project={project} eager={i < 2} />
+      ))}
+    </div>
+  </div>
+</Base>
+
+<script>
+  const filters = document.querySelector<HTMLElement>(".filters")!;
+  const grid = document.querySelector<HTMLElement>(".bento")!;
+  const cards = [...grid.querySelectorAll<HTMLElement>(".card")];
+  const buttons = [...filters.querySelectorAll("button")];
+  const status = document.querySelector<HTMLElement>("[role=status]")!;
+
+  const apply = (tag: string) => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tag === tag)));
+    cards.forEach((card) => (card.hidden = tag !== "" && !card.dataset.tags!.split("|").includes(tag)));
+    grid.classList.toggle("filtered", tag !== "");
+    status.textContent = `${cards.filter((c) => !c.hidden).length} projects shown`;
+  };
+
+  filters.addEventListener("click", (event) => {
+    const button = (event.target as Element).closest("button");
+    if (!button) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !reduced) document.startViewTransition(() => apply(button.dataset.tag!));
+    else apply(button.dataset.tag!);
+  });
+</script>

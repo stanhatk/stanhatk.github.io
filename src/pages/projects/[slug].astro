@@ -1,0 +1,77 @@
+---
+import { Picture } from "astro:assets";
+import { render } from "astro:content";
+import Compare from "../../components/Compare.astro";
+import Gallery from "../../components/Gallery.astro";
+import Lightbox from "../../components/Lightbox.astro";
+import Video from "../../components/Video.astro";
+import Base from "../../layouts/Base.astro";
+import { getProjects, projectUrl } from "../../lib/content";
+import { hasMenuBar } from "../../lib/images";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, previous: projects.at(i - 1)!, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, previous, next } = Astro.props;
+const { title, description, cover, coverDark, coverCaption, links, tags } = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={title} description={description} image={cover} progress>
+  <article class="wrap project">
+    <header class="page-head">
+      <h1>{title}</h1>
+      <p>{description}</p>
+      {links.length > 0 && (
+        <div class="links">
+          {links.map(({ label, url }, i) => (
+            <a class:list={["button", { plain: i > 0 }]} href={url}>
+              {label}
+            </a>
+          ))}
+        </div>
+      )}
+      {tags.length > 0 && <p class="built-with">Built with {tags.join(", ")}</p>}
+    </header>
+    <div class="cover" style={`view-transition-name: cover-${project.id}`}>
+      {coverDark ? (
+        <Compare pairs={[[cover, coverDark]]} caption={coverCaption} name={title} eager />
+      ) : (
+        <figure class="gallery">
+          <div class:list={["shot", { "menu-bar": hasMenuBar(cover) }]}>
+            <Picture
+              src={cover}
+              alt={coverCaption ?? `${title} screenshot`}
+              widths={[640, 1000, 1600, 2200]}
+              sizes="(min-width: 76rem) 72rem, 100vw"
+              formats={["avif"]}
+              fallbackFormat="webp"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          {coverCaption && <figcaption>{coverCaption}</figcaption>}
+        </figure>
+      )}
+    </div>
+    <div class="project-body">
+      <Content components={{ Gallery, Compare, Video }} />
+    </div>
+    <nav class="pager" aria-label="More projects">
+      <a href={projectUrl(previous)} rel="prev">
+        <small>Previous project</small>
+        {previous.data.title}
+      </a>
+      <a href={projectUrl(next)} rel="next">
+        <small>Next project</small>
+        {next.data.title}
+      </a>
+    </nav>
+  </article>
+  <Lightbox />
+</Base>

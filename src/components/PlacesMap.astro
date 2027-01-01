@@ -1,0 +1,28 @@
+---
+import "leaflet/dist/leaflet.css";
+---
+
+<div class="embed" id="places-map"></div>
+
+<script>
+  import places from "../data/places.json";
+
+  const element = document.getElementById("places-map")!;
+  const details = element.closest("details");
+
+  const draw = async () => {
+    const { default: L } = await import("leaflet");
+    const map = L.map(element).setView([30, 15], 2);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+    for (const { name, lat, lon } of places) {
+      L.circleMarker([lat, lon], { radius: 7, color: "#0a1a45", weight: 2, fillColor: "#ffc928", fillOpacity: 1 }).bindTooltip(name).addTo(map);
+    }
+  };
+
+  // Leaflet needs a visible container, so wait until the section is opened.
+  if (details) details.addEventListener("toggle", draw, { once: true });
+  else draw();
+</script>

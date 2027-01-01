@@ -1,55 +1,57 @@
 # AGENTS.md
 
-## What this is
+Personal portfolio and journal at https://stanhatk.github.io, built with [Astro](https://astro.build) and hosted on GitHub Pages. Output is fully static.
 
-Jekyll personal site (fork of [al-folio](https://alshedivat.github.io/al-folio/)) deployed to GitHub Pages. Ruby + Jekyll toolchain, not a JS app.
-
-## Quick commands
+## Commands
 
 ```bash
-# Local dev (Docker, recommended)
-docker compose pull && docker compose up    # full image
-docker compose -f docker-compose-slim.yml up  # slim image
-
-# Format check (requires pnpm for prettier)
-pnpm install  # first time only
-npx prettier . --check
-
-# Format fix
-npx prettier . --write
+pnpm install
+pnpm dev            # http://localhost:4321 with live reload
+pnpm build          # builds to dist/ (slow the first time: it optimises every screenshot, then caches)
+pnpm preview        # serves dist/
+pnpm check          # type and content schema check
+pnpm check:links    # checks internal links and images in dist/; run pnpm build first
+pnpm format         # Prettier; format:check runs in CI
 ```
 
-## Build & deploy
+There is no unit test suite. `check`, `build` and `check:links` are the tests, and CI runs all three.
 
-- Production build: `bundle exec jekyll build --lsi` (requires `JEKYLL_ENV=production`)
-- CSS purge after build: `purgecss -c purgecss.config.js`
-- Deploy script: `bin/deploy` (interactive, builds + pushes to `gh-pages`)
-- CI auto-deploys on push to `master`/`main` via `.github/workflows/deploy.yml`
-- CI requires: Ruby 3.2, imagemagick, jupyter (for notebook posts)
+## Add a project
 
-## Content structure
+1. Put screenshots in `src/assets/projects/<name>/`.
+2. Create `src/content/projects/<name>.mdx`. The file name becomes the URL `/projects/<name>/`.
 
-- `_pages/` — static pages (about, CV, blog index, publications, projects)
-- `_posts/` — blog posts (Markdown, date-prefixed filenames)
-- `_news/` — announcements shown on homepage
-- `_projects/` — project cards
-- `_bibliography/` — publication bib files (scholar plugin)
-- `_data/` — YAML data (cv.yml, repositories.yml, coauthors.yml)
-- `assets/json/resume.json` — JSON Resume feed into `_data/resume`
-- `_layouts/` and `_includes/` — Liquid templates (theme overrides)
+```mdx
+---
+title: "Project name"
+description: "One line shown on the card and under the title"
+cover: ../../assets/projects/<name>/front.png
+order: 15
+tags: [Vue, TypeScript]
+links:
+  - label: Visit site
+    url: https://example.com
+---
 
-## Formatting
+<Gallery
+  images={[
+    ["<name>/list.png", "Project list"],
+    ["<name>/detail.png", "Project detail"],
+  ]}
+  caption="What these screens show"
+/>
 
-- Prettier with `@shopify/prettier-plugin-liquid` for `.liquid` files
-- Print width: 150 (in `.prettierrc`)
-- Pre-commit hooks: trailing-whitespace, end-of-file-fixer, check-yaml, check-added-large-files
+<Compare pairs={[["<name>/light.png", "<name>/dark.png"]]} caption="Light and dark themes" />
+```
 
-## Gotchas
+- `order`: lowest first. Existing projects are spaced by 10, so new ones fit in between.
+- `featured: true` shows it on the homepage, which takes the first five.
+- `coverDark`: the cover screen in dark mode. It turns the cover into a light/dark slider. Keep this slider for any project with both themes.
+- `coverFocus`: CSS `object-position` if the card crops the cover badly. `coverCaption`: text under the cover.
+- `tags`: technologies. The portfolio page offers a filter for tags used by at least two projects.
+- `Gallery`, `Compare` and `Video` need no import. A wrong image path fails the build.
+- Only state facts the owner has given; do not invent technologies, clients or results.
 
-- `Gemfile.lock` is gitignored — run `bundle install` after cloning
-- `node_modules/` is gitignored
-- `_site/` is the build output, gitignored
-- ImageMagick must be installed for responsive image generation (`convert -version` to verify)
-- Jupyter posts require `jupyter-nbconvert` (in Docker image, not local by default)
-- The `JEKYLL_ENV=production` env var is required for production builds
-- `_config.yml` changes require a Jekyll restart (Docker entry point watches for this)
+## Add a journal post
+
+Create `src/content/posts/YYYY-MM-DD-slug.md` with `title`, `date`, `description`, `tags`, `categories` and optionally `comments: true`. It is published at `/blog/YYYY/slug/`.

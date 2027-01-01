@@ -1,0 +1,55 @@
+---
+import { Picture } from "astro:assets";
+import { projectUrl, type Project } from "../lib/content";
+import { hasMenuBar } from "../lib/images";
+
+interface Props {
+  project: Project;
+  eager?: boolean;
+}
+const { project, eager = false } = Astro.props;
+const { title, description, cover, coverDark, coverFocus, tags } = project.data;
+const common = {
+  widths: [480, 800, 1200],
+  sizes: "(min-width: 60rem) 45rem, 100vw",
+  formats: ["avif" as const],
+  fallbackFormat: "webp" as const,
+  loading: (eager ? "eager" : "lazy") as "eager" | "lazy",
+};
+---
+
+<article class="card" data-tags={tags.join("|")}>
+  <a href={projectUrl(project)}>
+    <div
+      class:list={["card-cover", { "menu-bar": hasMenuBar(cover), split: coverDark }]}
+      style={`view-transition-name: cover-${project.id};${coverFocus ? ` --focus: ${coverFocus}` : ""}`}
+    >
+      <Picture src={cover} alt="" {...common} />
+      {coverDark && <Picture src={coverDark} alt="" {...common} pictureAttributes={{ class: "dark-half" }} />}
+    </div>
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </a>
+</article>
+
+<script>
+  // Tilt the cover towards the pointer and move the glow with it.
+  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    for (const link of document.querySelectorAll<HTMLElement>(".card a")) {
+      const cover = link.querySelector<HTMLElement>(".card-cover")!;
+      link.addEventListener("pointermove", ({ clientX, clientY }) => {
+        const box = cover.getBoundingClientRect();
+        const x = Math.min(1, Math.max(0, (clientX - box.left) / box.width));
+        const y = Math.min(1, Math.max(0, (clientY - box.top) / box.height));
+        cover.style.setProperty("--ry", `${(x - 0.5) * 5}deg`);
+        cover.style.setProperty("--rx", `${(0.5 - y) * 5}deg`);
+        cover.style.setProperty("--gx", `${x * 100}%`);
+        cover.style.setProperty("--gy", `${y * 100}%`);
+      });
+      link.addEventListener("pointerleave", () => {
+        cover.style.removeProperty("--rx");
+        cover.style.removeProperty("--ry");
+      });
+    }
+  }
+</script>

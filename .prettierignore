@@ -1,10 +1,7 @@
-**/*.map
-**/*.min.css
-**/*.min.js
-assets/css/main.scss
-assets/js/distillpub/template.v2.js
-assets/plotly/demo.html
-lighthouse_results/**
-_posts/2015-10-20-math.md
+dist
+.astro
+pnpm-lock.yaml
+src/data/github.json
 
-_posts/2024-04-27-javascript-cheatsheet.md
+# Long hand-aligned code samples
+src/content/posts/*.md

@@ -1,65 +1,36 @@
 # stanhatk.github.io
 
-<p align="center">
-  <a href="https://stanhatk.github.io/">
-    <img src="readme_preview/stanhatk.github.io.png" alt="Site preview" width="800">
-  </a>
-</p>
+Personal portfolio and journal: [stanhatk.github.io](https://stanhatk.github.io/)
 
-Personal portfolio and blog — [stanhatk.github.io](https://stanhatk.github.io/)
-
-Built with [Jekyll](https://jekyllrb.com/) and hosted on [GitHub Pages](https://pages.github.com/). Forked from [al-folio](https://alshedivat.github.io/al-folio/).
-
-## Features
-
-- Blog with categories, tags, and pagination
-- CV / resume page (JSON Resume format)
-- Publications with BibTeX and Google Scholar badges
-- Project portfolio
-- Dark mode, responsive design, image zoom
-- Giscus comments on posts
+Built with [Astro](https://astro.build) and hosted on [GitHub Pages](https://pages.github.com/).
 
 ## Local development
 
-Requires [Docker](https://www.docker.com/get-started).
+Requires Node.js 24 and [pnpm](https://pnpm.io).
 
 ```bash
-# Clone
 git clone https://github.com/stanhatk/stanhatk.github.io.git
 cd stanhatk.github.io
-
-# Start dev server (full image)
-docker compose pull
-docker compose up
-
-# Or use the slim image
-docker compose -f docker-compose-slim.yml up
-```
-
-Site runs at `http://localhost:8080` with live reload.
-
-## Formatting
-
-```bash
-# Install (first time)
 pnpm install
-
-# Check
-npx prettier . --check
-
-# Fix
-npx prettier . --write
+pnpm dev
 ```
 
-## Customization
+The site runs at `http://localhost:4321` with live reload.
 
-1. Edit `_config.yml` — site title, social links, analytics, features
-2. Edit `_pages/about.md` — homepage content
-3. Edit `_data/cv.yml` — CV entries
-4. Add posts in `_posts/` (filename: `YYYY-MM-DD-title.md`)
-5. Add projects in `_projects/`
+## Editing
 
-See [CUSTOMIZE.md](CUSTOMIZE.md) for detailed instructions.
+| What                                    | Where                   |
+| --------------------------------------- | ----------------------- |
+| Projects                                | `src/content/projects/` |
+| Project screenshots                     | `src/assets/projects/`  |
+| Journal posts                           | `src/content/posts/`    |
+| CV                                      | `src/data/resume.json`  |
+| Countries on the map                    | `src/data/places.json`  |
+| Contact links, navigation, GitHub repos | `src/data/site.ts`      |
+| Homepage text                           | `src/pages/index.astro` |
+| Colours and styles                      | `src/styles/global.css` |
+
+See [AGENTS.md](AGENTS.md) for step-by-step recipes to add a project or a post.
 
 ## License
 

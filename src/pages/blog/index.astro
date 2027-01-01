@@ -1,0 +1,23 @@
+---
+import PostList from "../../components/PostList.astro";
+import Base from "../../layouts/Base.astro";
+import { getPosts, unique } from "../../lib/content";
+
+const posts = await getPosts();
+const tags = unique(posts.flatMap((p) => p.data.tags));
+---
+
+<Base title="Journal" description="Coding, programming and nomad life.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Journal</h1>
+      <p>Coding, programming and nomad life.</p>
+    </header>
+    <nav class="filters" aria-label="Posts by tag">
+      {tags.map((tag) => (
+        <a href={`/blog/tag/${tag}/`}>{tag}</a>
+      ))}
+    </nav>
+    <PostList posts={posts} />
+  </div>
+</Base>

@@ -1,0 +1,79 @@
+---
+import { Picture } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import Hero from "../components/Hero.astro";
+import PostList from "../components/PostList.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { toolbox } from "../data/site";
+import Base from "../layouts/Base.astro";
+import { getPosts, getProjects } from "../lib/content";
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured).slice(0, 5);
+const posts = (await getPosts()).slice(0, 3);
+---
+
+<Base>
+  <Hero />
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <a href="/projects/">All {projects.length} projects</a>
+    </div>
+    <div class="bento">
+      {featured.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <Picture
+        src={portrait}
+        alt="Stan Hatko, smiling, in a dark blue patterned shirt"
+        widths={[400, 800]}
+        sizes="(min-width: 60rem) 26rem, 100vw"
+        formats={["avif"]}
+        fallbackFormat="webp"
+      />
+      <div class="prose">
+        <h2>Welcome to my corner of the web</h2>
+        <p>
+          I fell in love with software when I got my first PC. While my friends spent hours gaming, I was the one who knew the right program and fixed
+          the computer. It made me a problem solver.
+        </p>
+        <p>I studied accounting and management, but found my true passion in software development. It has driven me ever since.</p>
+        <p>
+          I love <a href="/blog/tag/javascript/">JavaScript</a>, and I come from a <a href="/blog/tag/php/">PHP</a> background.
+        </p>
+        <p>
+          When I’m not coding, usually on weekends, you can find me visiting <a href="/blog/tag/wanders/">places around the globe</a>. I believe in
+          people, and I strive to be a good particle of the world.
+        </p>
+        <p class="motto">Life is short, and sometimes steep. Do what you dream about, live as you feel it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Tools I work with</h2>
+    <ul class="toolbox">
+      {toolbox.map((tool) => (
+        <li>{tool}</li>
+      ))}
+    </ul>
+    <p>
+      <a href="/cv/">Read the full CV</a>
+    </p>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>From the journal</h2>
+      <a href="/blog/">All posts</a>
+    </div>
+    <PostList posts={posts} heading="h3" />
+  </section>
+</Base>

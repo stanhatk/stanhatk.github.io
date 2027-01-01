@@ -1,0 +1,48 @@
+<dialog class="lightbox" aria-label="Screenshot viewer">
+  <img src="data:," alt="" />
+  <p></p>
+  <button type="button" data-step="-1">
+    Previous
+  </button>
+  <button type="button" data-step="1">
+    Next
+  </button>
+  <button type="button" data-close>
+    Close
+  </button>
+</dialog>
+
+<script>
+  // Without JavaScript the same links simply open the full-size image.
+  const dialog = document.querySelector<HTMLDialogElement>(".lightbox")!;
+  const image = dialog.querySelector("img")!;
+  const label = dialog.querySelector("p")!;
+  const shots = [...document.querySelectorAll<HTMLAnchorElement>("a[data-lightbox]")];
+  let index = 0;
+
+  const show = (next: number) => {
+    index = (next + shots.length) % shots.length;
+    const alt = shots[index].querySelector("img")!.alt;
+    image.src = shots[index].href;
+    image.alt = alt;
+    label.textContent = `${alt} (${index + 1} of ${shots.length})`;
+  };
+
+  shots.forEach((shot, i) =>
+    shot.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      show(i);
+      dialog.showModal();
+    }),
+  );
+  dialog.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement;
+    if (target.dataset.step) show(index + Number(target.dataset.step));
+    else if (target === dialog || "close" in target.dataset) dialog.close();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(index - 1);
+    if (event.key === "ArrowRight") show(index + 1);
+  });
+</script>

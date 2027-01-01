@@ -1,0 +1,124 @@
+---
+import resume from "../../data/resume.json";
+import Base from "../../layouts/Base.astro";
+
+const { basics, work, education, skills, languages, references, projects } = resume;
+const month = (date: string) => new Date(date).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+const period = (start: string, end?: string) => (!end ? `${month(start)} to now` : start === end ? month(start) : `${month(start)} to ${month(end)}`);
+const lines = (text: string) =>
+  text
+    .split("\n")
+    .map((line) => line.replace(/^-\s*/, "").trim())
+    .filter(Boolean);
+const newestFirst = [...education].sort((a, b) => b.startDate.localeCompare(a.startDate));
+---
+
+<Base title="CV" description="Work history, education and skills of Stan Hatko, full-stack software engineer.">
+  <div class="wrap cv">
+    <header class="page-head">
+      <h1>CV</h1>
+      <p>{basics.summary}</p>
+      <div class="links">
+        <a class="button" href={`mailto:${basics.email}`}>
+          Write to me
+        </a>
+        {basics.profiles.map((profile) => (
+          <a class="button plain" href={profile.url}>
+            {profile.network}
+          </a>
+        ))}
+      </div>
+    </header>
+
+    <section>
+      <h2>Work</h2>
+      <ol class="timeline">
+        {work.map((job) => (
+          <li>
+            <p class="when">{period(job.startDate, job.endDate)}</p>
+            <div>
+              <h3>{job.position}</h3>
+              <p class="where">
+                {job.url ? <a href={job.url}>{job.name}</a> : job.name}, {job.location}
+              </p>
+              <ul>
+                {lines(job.summary).map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <ol class="timeline">
+        {projects.map((item) => (
+          <li>
+            <p class="when">{period(item.startDate, item.endDate)}</p>
+            <div>
+              <h3>
+                <a href={item.url}>{item.name}</a>
+              </h3>
+              <ul>
+                {lines(item.summary).map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <ol class="timeline">
+        {newestFirst.map((item) => (
+          <li>
+            <p class="when">{period(item.startDate, item.endDate)}</p>
+            <div>
+              <h3>{item.area}</h3>
+              <p class="where">
+                {item.studyType}, {item.institution}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul class="skills">
+        {skills.map((skill) => (
+          <li>{skill.name}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <dl class="languages">
+        {[...languages].reverse().map(({ language, fluency }) => (
+          <div>
+            <dt>{language}</dt>
+            <dd>{fluency}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <h2>References</h2>
+      {references.map(({ name, reference }) => (
+        <figure class="quote">
+          <blockquote>{reference}</blockquote>
+          <figcaption>{name}</figcaption>
+        </figure>
+      ))}
+    </section>
+  </div>
+</Base>

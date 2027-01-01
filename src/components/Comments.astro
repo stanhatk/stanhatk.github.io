@@ -1,0 +1,39 @@
+---
+import { giscus } from "../data/site";
+---
+
+<section class="comments" aria-label="Comments" data-giscus={JSON.stringify(giscus)}>
+  <noscript>Turn on JavaScript to read and write comments.</noscript>
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>(".comments")!;
+  const config = JSON.parse(box.dataset.giscus!);
+  const theme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  const attributes: Record<string, string> = {
+    "data-repo": config.repo,
+    "data-repo-id": config.repoId,
+    "data-category": config.category,
+    "data-category-id": config.categoryId,
+    // Threads are matched by page title, so renaming a post starts a new thread.
+    "data-mapping": "title",
+    "data-strict": "1",
+    "data-reactions-enabled": "1",
+    "data-emit-metadata": "0",
+    "data-input-position": "bottom",
+    "data-theme": theme(),
+    "data-lang": "en",
+    "data-loading": "lazy",
+    crossorigin: "anonymous",
+  };
+  const script = document.createElement("script");
+  script.src = "https://giscus.app/client.js";
+  script.async = true;
+  Object.entries(attributes).forEach(([key, value]) => script.setAttribute(key, value));
+  box.append(script);
+
+  document.addEventListener("themechange", () => {
+    const frame = document.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
+    frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: theme() } } }, "https://giscus.app");
+  });
+</script>

@@ -1,0 +1,38 @@
+{
+  "profile": {
+    "followers": 6,
+    "name": "stanhatk",
+    "repos": 21,
+    "since": "2015-11-08T14:25:32Z",
+    "url": "https://github.com/stanhatk"
+  },
+  "repos": [
+    {
+      "description": "Blind Typing Tutor - Free Online Touch Typing Trainer",
+      "forks": 2,
+      "language": "TypeScript",
+      "name": "blind-typing-tutor",
+      "stars": 11,
+      "updated": "2027-01-01T11:59:48Z",
+      "url": "https://github.com/stanhatk/blind-typing-tutor"
+    },
+    {
+      "description": "Laravel + JWT + Vue  REST",
+      "forks": 0,
+      "language": "PHP",
+      "name": "lara-jwt-vue-rest",
+      "stars": 0,
+      "updated": "2024-03-21T03:55:49Z",
+      "url": "https://github.com/stanhatk/lara-jwt-vue-rest"
+    },
+    {
+      "description": "Demo peaces of code",
+      "forks": 0,
+      "language": "Vue",
+      "name": "showcases",
+      "stars": 0,
+      "updated": "2024-01-06T04:49:26Z",
+      "url": "https://github.com/stanhatk/showcases"
+    }
+  ]
+}
