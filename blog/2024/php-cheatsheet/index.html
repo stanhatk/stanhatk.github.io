@@ -1,372 +1,402 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="SiMNU9XmnEx6zIcNUEglIfrrmkW23AXhCEDmLY1yXZ8"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> PHP cheatsheet | Stan Hatko </title> <meta name="author" content="Stan Hatko"> <meta name="description" content="Most used and useful PHP functions and methods."> <meta name="keywords" content="wanders, blog-website, portfolio-website, stan-hatko, wanders-nomad,"> <meta property="og:site_name" content="Stan Hatko"> <meta property="og:type" content="article"> <meta property="og:title" content="Stan Hatko | PHP cheatsheet"> <meta property="og:url" content="https://stanhatk.github.io/blog/2024/php-cheatsheet/"> <meta property="og:description" content="Most used and useful PHP functions and methods."> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="PHP cheatsheet"> <meta name="twitter:description" content="Most used and useful PHP functions and methods."> <script type="application/ld+json">
-    {
-        "author":
-        {
-            "@type": "Person",
-            "name": "Stan Hatko"
-        },
-        "url": "https://stanhatk.github.io/blog/2024/php-cheatsheet/",
-        "@type": "BlogPosting",
-        "description": "Most used and useful PHP functions and methods.",
-        "headline": "PHP cheatsheet",
-        
-        "sameAs": ["https://github.com/stanhatk", "https://www.linkedin.com/in/stan-hatko", "https://gitlab.com/stanhatk"],
-        
-        "name": "Stan Hatko",
-        "@context": "https://schema.org"
-    }
-  </script> <link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04"> <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%91%A8%F0%9F%8F%BC&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e"> <link rel="canonical" href="https://stanhatk.github.io/blog/2024/php-cheatsheet/"> <script src="/assets/js/theme.js?a5ca4084d3b81624bcfa01156dae2b8e"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>initTheme();</script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Stan</span> Hatko </a> <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse text-right" id="navbarNav"> <ul class="navbar-nav ml-auto flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">Journal </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Portfolio </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">Github </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="toggle-container"> <button id="light-toggle" title="Change theme"> <i class="ti ti-sun-moon" id="light-toggle-system"></i> <i class="ti ti-moon-filled" id="light-toggle-dark"></i> <i class="ti ti-sun-filled" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">PHP cheatsheet</h1> <p class="post-meta"> May 13, 2024 </p> <p class="post-tags"> <a href="/blog/2024"> <i class="fa-solid fa-calendar fa-sm"></i> 2024 </a>   ·   <a href="/blog/tag/php"> <i class="fa-solid fa-hashtag fa-sm"></i> php</a>   <a href="/blog/tag/code"> <i class="fa-solid fa-hashtag fa-sm"></i> code</a>     ·   <a href="/blog/category/code"> <i class="fa-solid fa-tag fa-sm"></i> code</a>   </p> </header> <article class="post-content"> <div id="markdown-content"> <p>List of useful PHP.</p> <p>Exit the file, string inside gets echoed</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">die</span><span class="p">(</span><span class="s2">"This file is not meant to be ran. ¯\_(ツ)_/¯"</span><span class="p">);</span>
-<span class="k">exit</span><span class="p">(</span><span class="s2">"This file is not meant to be ran. ¯\_(ツ)_/¯"</span><span class="p">);</span>
-</code></pre></div></div> <p>Printing</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">echo</span> <span class="s2">""</span><span class="p">;</span> <span class="c1">// Print a string or type that can be made into a string(I.E int, float).</span>
-<span class="nb">print_r</span><span class="p">(</span><span class="nv">$arr</span><span class="p">);</span> <span class="c1">// Print anything, with type hints for array's and object's</span>
-<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$arr</span><span class="p">);</span> <span class="c1">// Print anything, with type hints for any value and sizes</span>
-</code></pre></div></div> <p>Useful string manipulation methods</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$string</span> <span class="o">=</span> <span class="s1">'Awesome cheatsheets'</span><span class="p">;</span>
-
-<span class="nb">str_contains</span><span class="p">(</span><span class="nv">$string</span><span class="p">,</span> <span class="s1">'cheat'</span><span class="p">);</span> <span class="c1">// Find if the string contains the specified string (PHP &gt;= 8.0)</span>
-<span class="nb">str_replace</span><span class="p">(</span><span class="s1">'Awesome'</span><span class="p">,</span> <span class="s1">'Bonjour'</span><span class="p">,</span> <span class="nv">$string</span><span class="p">);</span> <span class="c1">// Replace all occurrence</span>
-<span class="nb">strcmp</span><span class="p">(</span><span class="nv">$string</span><span class="p">,</span> <span class="s1">'Awesome cheatsheets'</span><span class="p">);</span> <span class="c1">// Compare two strings</span>
-<span class="nb">strpos</span><span class="p">(</span><span class="nv">$string</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span> <span class="c1">// Get position in the string</span>
-<span class="nb">str_split</span><span class="p">(</span><span class="nv">$string</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span> <span class="c1">// Split the string</span>
-<span class="nb">strrev</span><span class="p">(</span><span class="nv">$string</span><span class="p">);</span> <span class="c1">// Reverse a string</span>
-<span class="nb">trim</span><span class="p">(</span><span class="nv">$string</span><span class="p">);</span> <span class="c1">// Strip whitespace from the beginning and end of a string</span>
-<span class="nb">ucfirst</span><span class="p">(</span><span class="nv">$string</span><span class="p">);</span> <span class="c1">// Make a string's first character uppercase</span>
-<span class="nb">lcfirst</span><span class="p">(</span><span class="nv">$string</span><span class="p">);</span> <span class="c1">// Make a string's first character lowercase</span>
-<span class="nb">substr</span><span class="p">(</span><span class="nv">$string</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">);</span> <span class="c1">// Return part of a string</span>
-</code></pre></div></div> <h3 id="declaring-an-array">Declaring an Array</h3> <p>Indexed Array</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$arr</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span><span class="s2">"John"</span><span class="p">,</span> <span class="s2">"Doe"</span><span class="p">,</span> <span class="s2">"Lorem"</span><span class="p">,</span> <span class="s2">"Ipsum"</span><span class="p">);</span>
-</code></pre></div></div> <p>Associative Array</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$arr</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span><span class="s2">"John"</span><span class="o">=&gt;</span><span class="s2">"10"</span><span class="p">,</span> <span class="s2">"Doe"</span><span class="o">=&gt;</span><span class="s2">"200"</span><span class="p">,</span> <span class="s2">"Doe"</span><span class="o">=&gt;</span><span class="s2">"3000"</span><span class="p">,</span> <span class="s2">"Ipsum"</span><span class="o">=&gt;</span><span class="s2">"40000"</span><span class="p">);</span>
-</code></pre></div></div> <p>Multidimensional Arrays</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$arr</span> <span class="o">=</span> <span class="k">array</span> <span class="p">(</span>
-    <span class="k">array</span><span class="p">(</span><span class="s2">"John"</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">180</span><span class="p">),</span>
-    <span class="k">array</span><span class="p">(</span><span class="s2">"Doe"</span><span class="p">,</span><span class="mi">150</span><span class="p">,</span><span class="mi">130</span><span class="p">),</span>
-    <span class="k">array</span><span class="p">(</span><span class="s2">"Lorem"</span><span class="p">,</span><span class="mi">500</span><span class="p">,</span><span class="mi">200</span><span class="p">),</span>
-    <span class="k">array</span><span class="p">(</span><span class="s2">"Ipsum"</span><span class="p">,</span><span class="mi">170</span><span class="p">,</span><span class="mi">150</span><span class="p">)</span>
-<span class="p">);</span>
-</code></pre></div></div> <p>Declaring array with short syntax</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$arr</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"John"</span><span class="p">,</span> <span class="s2">"Doe"</span><span class="p">,</span> <span class="s2">"Lorem"</span><span class="p">,</span> <span class="s2">"Ipsum"</span><span class="p">];</span> <span class="c1">// Indexed Array</span>
-<span class="nv">$arr</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"John"</span><span class="o">=&gt;</span><span class="s2">"10"</span><span class="p">,</span> <span class="s2">"Doe"</span><span class="o">=&gt;</span><span class="s2">"200"</span><span class="p">,</span> <span class="s2">"Doe"</span><span class="o">=&gt;</span><span class="s2">"3000"</span><span class="p">,</span> <span class="s2">"Ipsum"</span><span class="o">=&gt;</span><span class="s2">"40000"</span><span class="p">];</span> <span class="c1">// Associative Array</span>
-<span class="nv">$arr</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">[</span><span class="s2">"John"</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">180</span><span class="p">],</span>
-    <span class="p">[</span><span class="s2">"Doe"</span><span class="p">,</span><span class="mi">150</span><span class="p">,</span><span class="mi">130</span><span class="p">],</span>
-    <span class="p">[</span><span class="s2">"Lorem"</span><span class="p">,</span><span class="mi">500</span><span class="p">,</span><span class="mi">200</span><span class="p">],</span>
-    <span class="p">[</span><span class="s2">"Ipsum"</span><span class="p">,</span><span class="mi">170</span><span class="p">,</span><span class="mi">150</span><span class="p">],</span> <span class="c1">// You can have a "," at the end without throwing syntax errors</span>
-<span class="p">];</span>
-</code></pre></div></div> <p>Sorting an Array</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sort</span><span class="p">(</span><span class="nv">$arr</span><span class="p">);</span> <span class="c1">// Sort arrays in ascending order.</span>
-<span class="nb">rsort</span><span class="p">(</span><span class="nv">$arr</span><span class="p">);</span> <span class="c1">// Sort arrays in descending order.</span>
-<span class="nb">asort</span><span class="p">(</span><span class="nv">$arr</span><span class="p">);</span> <span class="c1">// Sort associative arrays in ascending order, according to the value.</span>
-<span class="nb">ksort</span><span class="p">(</span><span class="nv">$arr</span><span class="p">);</span> <span class="c1">// Sort associative arrays in ascending order, according to the key.</span>
-<span class="nb">arsort</span><span class="p">(</span><span class="nv">$arr</span><span class="p">);</span> <span class="c1">// Sort associative arrays in descending order, according to the value.</span>
-<span class="nb">krsort</span><span class="p">(</span><span class="nv">$arr</span><span class="p">);</span> <span class="c1">// Sort associative arrays in descending order, according to the key.</span>
-</code></pre></div></div> <h3 id="conditions">Conditions</h3> <p>If/Elseif/Else</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span><span class="p">(</span><span class="nv">$i</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">)</span> <span class="p">{</span>
-
-<span class="p">}</span> <span class="k">elseif</span><span class="p">(</span> <span class="nv">$i</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">)</span> <span class="p">{</span>
-
-<span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
-
-<span class="p">}</span>
-</code></pre></div></div> <p>Ternary</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$string</span> <span class="o">=</span> <span class="nv">$state</span> <span class="o">==</span> <span class="s1">'Running'</span> <span class="o">?</span> <span class="s1">'He is running'</span> <span class="o">:</span> <span class="s1">'I don\'t know'</span><span class="p">;</span>
-</code></pre></div></div> <p>Null coalescing</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$string</span> <span class="o">=</span> <span class="nv">$startDate</span> <span class="o">??</span> <span class="s1">''</span><span class="p">;</span>
-</code></pre></div></div> <p>Ways of looping</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">continue</span><span class="p">;</span> <span class="c1">// Skip current iter</span>
-<span class="k">break</span><span class="p">;</span> <span class="c1">// Exit loop</span>
-</code></pre></div></div> <p>Foreach</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">foreach</span><span class="p">(</span><span class="nv">$arr</span> <span class="k">as</span> <span class="nv">$key</span> <span class="o">=&gt;</span> <span class="nv">$value</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nv">$key</span> <span class="o">=</span> <span class="nv">$key</span><span class="p">;</span>
-    <span class="nv">$value</span> <span class="o">=</span> <span class="nv">$value</span><span class="p">;</span>
-<span class="p">}</span>
-</code></pre></div></div> <p>For</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span><span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$arr</span><span class="p">);</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nv">$key</span> <span class="o">=</span> <span class="nv">$i</span><span class="p">;</span>
-    <span class="nv">$value</span> <span class="o">=</span> <span class="nv">$arr</span><span class="p">[</span><span class="nv">$i</span><span class="p">];</span>
-<span class="p">}</span>
-</code></pre></div></div> <p>While</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
-<span class="k">while</span><span class="p">(</span><span class="nv">$i</span> <span class="o">&lt;</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$arr</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nv">$key</span> <span class="o">=</span> <span class="nv">$i</span><span class="p">;</span>
-    <span class="nv">$value</span> <span class="o">=</span> <span class="nv">$arr</span><span class="p">[</span><span class="nv">$i</span><span class="p">];</span>
-<span class="p">}</span>
-</code></pre></div></div> <p>Do while</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
-<span class="k">do</span> <span class="p">{</span>
-    <span class="nv">$key</span> <span class="o">=</span> <span class="nv">$i</span><span class="p">;</span>
-    <span class="nv">$value</span> <span class="o">=</span> <span class="nv">$arr</span><span class="p">[</span><span class="nv">$i</span><span class="p">];</span>
-<span class="p">}</span> <span class="k">while</span><span class="p">(</span><span class="nv">$i</span> <span class="o">&lt;</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$arr</span><span class="p">));</span>
-</code></pre></div></div> <p>Switch</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">switch</span><span class="p">(</span><span class="nv">$arr</span><span class="p">)</span> <span class="p">{</span>
-    <span class="k">case</span> <span class="mi">1</span><span class="o">:</span>
-        <span class="k">break</span><span class="p">;</span>
-    <span class="k">case</span> <span class="mi">2</span><span class="o">:</span>
-        <span class="k">break</span><span class="p">;</span>
-    <span class="k">case</span> <span class="mi">3</span><span class="o">:</span>
-        <span class="k">break</span><span class="p">;</span>
-    <span class="k">default</span><span class="o">:</span>
-<span class="p">}</span>
-</code></pre></div></div> <h3 id="global-variables">Global variables</h3> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$_SERVER</span><span class="p">;</span> <span class="c1">// SERVER variables</span>
-<span class="nv">$_GET</span><span class="p">;</span> <span class="c1">// Query params</span>
-<span class="nv">$_POST</span><span class="p">;</span> <span class="c1">// Post fields</span>
-<span class="nv">$_REQUEST</span><span class="p">;</span> <span class="c1">// GET and POST together</span>
-<span class="nv">$GLOBALS</span><span class="p">;</span> <span class="c1">// Array of global variables</span>
-<span class="nv">$_SESSION</span><span class="p">;</span> <span class="c1">// Browser session</span>
-<span class="nv">$_FILES</span><span class="p">;</span> <span class="c1">// Array of files that are sent in request</span>
-<span class="nv">$_COOKIE</span><span class="p">;</span> <span class="c1">// Array of cookies sent in request</span>
-<span class="nv">$_ENV</span><span class="p">;</span> <span class="c1">// php.ini options</span>
-<span class="nv">$argv</span><span class="p">;</span> <span class="c1">// Array of terminal arguments (filename included)</span>
-<span class="nv">$argc</span><span class="p">;</span> <span class="c1">// Number of arguments passed into terminal</span>
-</code></pre></div></div> <h3 id="functions">Functions</h3> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
- <span class="c1">// Simple function</span>
- <span class="k">function</span> <span class="n">name</span><span class="p">(</span><span class="nv">$parameter</span><span class="p">);</span>
-
- <span class="c1">// Function with return type (void, int, float, string, array, object, mixed)</span>
- <span class="k">function</span> <span class="n">name</span><span class="p">(</span><span class="nv">$parameter</span><span class="p">)</span> <span class="p">:</span> <span class="kt">void</span><span class="p">;</span>
-
- <span class="c1">// Function with optional parameter</span>
- <span class="k">function</span> <span class="n">name</span><span class="p">(</span><span class="nv">$parameter</span> <span class="o">=</span> <span class="s1">''</span><span class="p">)</span> <span class="p">:</span> <span class="kt">string</span><span class="p">;</span>
-
- <span class="c1">// Function with typed parameter (? means "can be null")</span>
- <span class="k">function</span> <span class="n">name</span><span class="p">(</span><span class="kt">?string</span> <span class="nv">$parameter</span><span class="p">)</span> <span class="p">:</span> <span class="kt">?string</span><span class="p">;</span>
-
- <span class="c1">// Function with union types (PHP &gt;= 8.0)</span>
- <span class="k">function</span> <span class="n">name</span><span class="p">(</span><span class="kt">int</span><span class="o">|</span><span class="n">string</span> <span class="nv">$parameter1</span><span class="p">,</span> <span class="kt">array</span> <span class="nv">$parameter2</span><span class="p">)</span> <span class="p">:</span> <span class="kt">int</span><span class="o">|</span><span class="n">string</span><span class="p">;</span>
-
- <span class="c1">// Function call</span>
- <span class="nf">name</span><span class="p">(</span><span class="s1">'my_parameter'</span><span class="p">);</span>
-
- <span class="c1">// Null safe operator (PHP &gt;= 8.0)</span>
- <span class="nv">$myObject</span><span class="o">?-&gt;</span><span class="nf">getName</span><span class="p">()</span><span class="o">?-&gt;</span><span class="nf">startWith</span><span class="p">(</span><span class="s1">'A'</span><span class="p">);</span>
-</code></pre></div></div> <h3 id="class">Class</h3> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">class</span> <span class="nc">NormalClass</span> <span class="kd">extends</span> <span class="nc">AbstractClassName</span> <span class="kd">implements</span> <span class="nc">InterfaceName</span>
-<span class="p">{</span>
-
-    <span class="kn">use</span> <span class="nc">TraitName</span><span class="p">;</span>
-
-    <span class="c1">// --&gt; PROPERTY TYPES &lt;--</span>
-
-    <span class="cd">/**
-     * Public property, everyone can access this property. 
-     * @var Type
-     */</span>
-    <span class="k">public</span> <span class="nv">$property</span><span class="p">;</span>
-
-    <span class="cd">/**
-     * Private property, only this instance can access this property.
-     * @var Type
-     */</span>
-    <span class="k">private</span> <span class="nv">$property</span><span class="p">;</span>
-
-    <span class="cd">/**
-     * Protected property, this instance and children can access this property.
-     * @var Type
-     */</span>
-    <span class="k">protected</span> <span class="nv">$property</span><span class="p">;</span>
-
-    <span class="cd">/**
-     * Static property, is the same for all instances of this class.
-     * @var Type
-     */</span>
-    <span class="k">static</span> <span class="nv">$property</span><span class="p">;</span>
-
-    <span class="c1">// --&gt; FUNCTION TYPES &lt;--</span>
-
-    <span class="cd">/**
-     * Public function, everyone can access this function.
-     * @param Type
-     * @return Type
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">publicFunction</span><span class="p">(</span><span class="kt">Type</span> <span class="nv">$var</span> <span class="o">=</span> <span class="kc">null</span><span class="p">):</span> <span class="kt">Type</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * Private function, only this instance can access this function.
-     * @param Type
-     * @return Type
-     */</span>
-    <span class="k">private</span> <span class="k">function</span> <span class="n">privateFunction</span><span class="p">(</span><span class="kt">Type</span> <span class="nv">$var</span> <span class="o">=</span> <span class="kc">null</span><span class="p">):</span> <span class="kt">Type</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * Protected function, this instance and children can access this function.
-     * @param Type
-     * @return Type
-     */</span>
-    <span class="k">protected</span> <span class="k">function</span> <span class="n">protectedFunction</span><span class="p">(</span><span class="kt">Type</span> <span class="nv">$var</span> <span class="o">=</span> <span class="kc">null</span><span class="p">):</span> <span class="kt">Type</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-    
-    <span class="cd">/**
-     * Static function, doesn't need an instance to be executed.
-     * @param Type
-     * @return Type
-     */</span>
-    <span class="k">public</span> <span class="k">static</span> <span class="k">function</span> <span class="n">staticFunction</span><span class="p">(</span><span class="kt">Type</span> <span class="nv">$var</span> <span class="o">=</span> <span class="kc">null</span><span class="p">):</span> <span class="kt">Type</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="c1">// --&gt; MAGIC METHODS &lt;--</span>
-
-    <span class="cd">/**
-     * Gets triggered on creating a new class instance
-     * https://php.net/manual/en/language.oop5.decon.php
-     * @param Type
-     * @return void
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__construct</span><span class="p">(</span><span class="kt">Type</span> <span class="nv">$var</span> <span class="o">=</span> <span class="kc">null</span><span class="p">)</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * Gets triggered on destruction of a class instance
-     * https://php.net/manual/en/language.oop5.decon.php
-     * @return void
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__destruct</span><span class="p">()</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * __set() is run when writing data to inaccessible properties.
-     * https://php.net/manual/en/language.oop5.overloading.php
-     * @param string name
-     * @param mixed value
-     * @return void
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__set</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$name</span> <span class="p">,</span> <span class="kt">mixed</span> <span class="nv">$value</span><span class="p">)</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * __get() is utilized for reading data from inaccessible properties.
-     * https://php.net/manual/en/language.oop5.overloading.php
-     * @param string name
-     * @return mixed
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__get</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$name</span><span class="p">)</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * __isset() is triggered by calling isset() or empty() on inaccessible properties.
-     * https://php.net/manual/en/language.oop5.overloading.php
-     * @param string name
-     * @return bool
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__isset</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$name</span><span class="p">)</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * __unset() is invoked when unset() is used on inaccessible properties.
-     * https://php.net/manual/en/language.oop5.overloading.php
-     * @param string name
-     * @return void
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__unset</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$name</span><span class="p">)</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * __call is triggered when invoking inaccessible methods in an object context.
-     * https://php.net/manual/en/language.oop5.overloading.php
-     * @param string name
-     * @param array arguments
-     * @return mixed
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__call</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$name</span><span class="p">,</span> <span class="kt">array</span> <span class="nv">$arguments</span><span class="p">)</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * __callStatic() is triggered when invoking inaccessible methods in a static context.
-     * https://php.net/manual/en/language.oop5.overloading.php
-     * @param string name
-     * @param array arguments
-     * @return mixed
-     */</span>
-    <span class="k">public</span> <span class="k">static</span> <span class="k">function</span> <span class="n">__callStatic</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$name</span><span class="p">,</span> <span class="kt">array</span> <span class="nv">$arguments</span><span class="p">)</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * https://php.net/manual/en/language.oop5.magic.php
-     * @return array
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__sleep</span><span class="p">()</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * https://php.net/manual/en/language.oop5.magic.php
-     * @return void
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__wakeup</span><span class="p">()</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * https://php.net/manual/en/language.oop5.magic.php
-     * @return string
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__toString</span><span class="p">()</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * https://php.net/manual/en/language.oop5.magic.php
-     * @param Type
-     * @return mixed
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__invoke</span><span class="p">(</span><span class="kt">Type</span> <span class="nv">$var</span> <span class="o">=</span> <span class="kc">null</span><span class="p">)</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * https://php.net/manual/en/language.oop5.magic.php
-     * @param array properties
-     * @return object
-     */</span>
-    <span class="k">public</span> <span class="k">static</span> <span class="k">function</span> <span class="n">__set_state</span><span class="p">(</span><span class="kt">array</span> <span class="nv">$properties</span><span class="p">)</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-    <span class="cd">/**
-     * https://php.net/manual/en/language.oop5.magic.php
-     * @return array
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">__debugInfo</span><span class="p">()</span>
-    <span class="p">{</span>
-    <span class="p">}</span>
-
-<span class="p">}</span>
-</code></pre></div></div> <p>Every class that has implemented this interface need to have the same functions.</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">interface</span> <span class="nc">InterfaceName</span>
-<span class="p">{</span>
-
-    <span class="k">public</span> <span class="k">function</span> <span class="n">FunctionName</span><span class="p">(</span><span class="kt">Type</span> <span class="nv">$var</span> <span class="o">=</span> <span class="kc">null</span><span class="p">):</span> <span class="kt">Type</span><span class="p">;</span>
-
-<span class="p">}</span>
-</code></pre></div></div> <p>Combination of class and interface.</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">abstract</span> <span class="kd">class</span> <span class="nc">AbstractClassName</span>
-<span class="p">{</span>
-
-    <span class="cd">/**
-     * Classes extending this abstract class need to have this function.
-     * @param Type
-     * @return Type
-     */</span>
-    <span class="k">abstract</span> <span class="k">function</span> <span class="n">abstractFunction</span><span class="p">(</span><span class="kt">Type</span> <span class="nv">$var</span> <span class="o">=</span> <span class="kc">null</span><span class="p">):</span> <span class="kt">Type</span><span class="p">;</span>
-<span class="p">}</span>
-</code></pre></div></div> <p>Basic Implementation of LoggerAwareInterface.</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">trait</span> <span class="nc">LoggerAwareTrait</span>
-<span class="p">{</span>
-    <span class="cd">/**
-     * The logger instance.
-     *
-     * @var LoggerInterface
-     */</span>
-    <span class="k">protected</span> <span class="nv">$logger</span><span class="p">;</span>
-    <span class="cd">/**
-     * Sets a logger.
-     *
-     * @param LoggerInterface $logger
-     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="n">setLogger</span><span class="p">(</span><span class="kt">LoggerInterface</span> <span class="nv">$logger</span><span class="p">)</span>
-    <span class="p">{</span>
-        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">logger</span> <span class="o">=</span> <span class="nv">$logger</span><span class="p">;</span>
-    <span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div></div> <p>Example with use of LoggerAwareTrait.</p> <div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">class</span> <span class="nc">ClassWithLogger</span>
-<span class="p">{</span>
-    <span class="cd">/**
-     * Use the LoggerAwareTrait in this class.
-     */</span>
-    <span class="kn">use</span> <span class="nc">LoggerAwareTrait</span><span class="p">;</span>
-<span class="p">}</span>
-</code></pre></div></div> <p>Originated from <a href="https://github.com/LeCoupa/awesome-cheatsheets" rel="external nofollow noopener" target="_blank">github</a></p> </div> </article> <br> <hr> <br> <ul class="list-disc pl-8"></ul> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/2024/javascript-cheatsheet/">JavaScript cheatsheet</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/1989/travel-map/">Wanders map</a> </li> <div id="giscus_thread" style="max-width: 1020px; margin: 0 auto;"> <script>let giscusTheme=determineComputedTheme(),giscusAttributes={src:"https://giscus.app/client.js","data-repo":"stanhatk/stanhatk.github.io","data-repo-id":"R_kgDOLyWGog","data-category":"General","data-category-id":"DIC_kwDOLyWGos4Ce5C5","data-mapping":"title","data-strict":"1","data-reactions-enabled":"1","data-emit-metadata":"0","data-input-position":"bottom","data-theme":giscusTheme,"data-lang":"en",crossorigin:"anonymous",async:""},giscusScript=document.createElement("script");Object.entries(giscusAttributes).forEach(([t,e])=>giscusScript.setAttribute(t,e)),document.getElementById("giscus_thread").appendChild(giscusScript);</script> <noscript>Please enable JavaScript to view the <a href="http://giscus.app/?ref_noscript" rel="external nofollow noopener" target="_blank">comments powered by giscus.</a> </noscript> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2027 Stan Hatko. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Last updated: January 01, 2027. </div> </footer> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js" type="text/javascript"></script> <script type="text/javascript">$(function(){$('[data-toggle="tooltip"]').tooltip()});</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?b7816bd189846d29eded8745f9c4cf77"></script> <script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script type="text/javascript">window.MathJax={tex:{tags:"ams"}};</script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.min.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-RYLP177T5W"></script> <script>function gtag(){window.dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-RYLP177T5W");</script> <script type="text/javascript">function progressBarSetup(){"max"in document.createElement("progress")?(initializeProgressElement(),$(document).on("scroll",function(){progressBar.attr({value:getCurrentScrollPosition()})}),$(window).on("resize",initializeProgressElement)):(resizeProgressBar(),$(document).on("scroll",resizeProgressBar),$(window).on("resize",resizeProgressBar))}function getCurrentScrollPosition(){return $(window).scrollTop()}function initializeProgressElement(){let e=$("#navbar").outerHeight(!0);$("body").css({"padding-top":e}),$("progress-container").css({"padding-top":e}),progressBar.css({top:e}),progressBar.attr({max:getDistanceToScroll(),value:getCurrentScrollPosition()})}function getDistanceToScroll(){return $(document).height()-$(window).height()}function resizeProgressBar(){progressBar.css({width:getWidthPercentage()+"%"})}function getWidthPercentage(){return getCurrentScrollPosition()/getDistanceToScroll()*100}const progressBar=$("#progress");window.onload=function(){setTimeout(progressBarSetup,50)};</script> </body> </html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHP cheatsheet | Stan Hatko</title><meta name="description" content="Most used and useful PHP functions and methods."><meta name="author" content="Stan Hatko"><meta name="google-site-verification" content="SiMNU9XmnEx6zIcNUEglIfrrmkW23AXhCEDmLY1yXZ8"><link rel="canonical" href="https://stanhatk.github.io/blog/2024/php-cheatsheet/"><meta property="og:site_name" content="Stan Hatko"><meta property="og:type" content="article"><meta property="og:title" content="PHP cheatsheet"><meta property="og:description" content="Most used and useful PHP functions and methods."><meta property="og:url" content="https://stanhatk.github.io/blog/2024/php-cheatsheet/"><meta property="og:image" content="https://stanhatk.github.io/_astro/portrait.CeGjrvn1_1nRiq1.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Stan Hatko: Journal" href="/feed.xml"><link rel="sitemap" href="/sitemap.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Stan Hatko","url":"https://stanhatk.github.io/","jobTitle":"Full-stack software engineer","sameAs":["https://github.com/stanhatk","https://www.linkedin.com/in/stan-hatko/","https://gitlab.com/stanhatk"]}</script><script>
+      // Runs before paint so the page never flashes the wrong theme.
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch {}
+        const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : system;
+      })();
+    </script><link rel="stylesheet" href="/_astro/Base.BoeTeQRf.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div><header class="site-header"><div class="wrap"><a class="logo" href="/">Stan Hatko</a><nav aria-label="Main"><a href="/">About</a><a href="/blog/" aria-current="page">Journal</a><a href="/projects/">Portfolio</a><a href="/repositories/">GitHub</a><a href="/cv/">CV</a></nav><button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span aria-hidden="true"></span></button></div></header><main id="main" tabindex="-1"><article class="wrap"><header class="page-head"><h1>PHP cheatsheet</h1><p>Most used and useful PHP functions and methods.</p><p class="post-meta"><time datetime="2024-05-13">13 May 2024</time><a href="/blog/tag/php/">php</a><a href="/blog/tag/code/">code</a></p></header><div class="prose"><p>List of useful PHP.</p>
+<p>Exit the file, string inside gets echoed</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">die</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#032563;--shiki-dark:#9ECBFF">"This file is not meant to be ran. ¯\_(ツ)_/¯"</span><span style="color:#010409;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">exit</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#032563;--shiki-dark:#9ECBFF">"This file is not meant to be ran. ¯\_(ツ)_/¯"</span><span style="color:#010409;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+<p>Printing</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">echo</span><span style="color:#032563;--shiki-dark:#9ECBFF"> ""</span><span style="color:#010409;--shiki-dark:#E1E4E8">; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Print a string or type that can be made into a string(I.E int, float).</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">print_r</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Print anything, with type hints for array's and object's</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">var_dump</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Print anything, with type hints for any value and sizes</span></span></code></pre>
+<p>Useful string manipulation methods</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$string </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#032563;--shiki-dark:#9ECBFF"> 'Awesome cheatsheets'</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">str_contains</span><span style="color:#010409;--shiki-dark:#E1E4E8">($string, </span><span style="color:#032563;--shiki-dark:#9ECBFF">'cheat'</span><span style="color:#010409;--shiki-dark:#E1E4E8">); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Find if the string contains the specified string (PHP &gt;= 8.0)</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">str_replace</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#032563;--shiki-dark:#9ECBFF">'Awesome'</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">'Bonjour'</span><span style="color:#010409;--shiki-dark:#E1E4E8">, $string); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Replace all occurrence</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">strcmp</span><span style="color:#010409;--shiki-dark:#E1E4E8">($string, </span><span style="color:#032563;--shiki-dark:#9ECBFF">'Awesome cheatsheets'</span><span style="color:#010409;--shiki-dark:#E1E4E8">); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Compare two strings</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">strpos</span><span style="color:#010409;--shiki-dark:#E1E4E8">($string, </span><span style="color:#032563;--shiki-dark:#9ECBFF">'a'</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#023B95;--shiki-dark:#79B8FF">0</span><span style="color:#010409;--shiki-dark:#E1E4E8">); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Get position in the string</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">str_split</span><span style="color:#010409;--shiki-dark:#E1E4E8">($string, </span><span style="color:#023B95;--shiki-dark:#79B8FF">2</span><span style="color:#010409;--shiki-dark:#E1E4E8">); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Split the string</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">strrev</span><span style="color:#010409;--shiki-dark:#E1E4E8">($string); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Reverse a string</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">trim</span><span style="color:#010409;--shiki-dark:#E1E4E8">($string); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Strip whitespace from the beginning and end of a string</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">ucfirst</span><span style="color:#010409;--shiki-dark:#E1E4E8">($string); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Make a string's first character uppercase</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">lcfirst</span><span style="color:#010409;--shiki-dark:#E1E4E8">($string); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Make a string's first character lowercase</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">substr</span><span style="color:#010409;--shiki-dark:#E1E4E8">($string, </span><span style="color:#023B95;--shiki-dark:#79B8FF">0</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#023B95;--shiki-dark:#79B8FF">4</span><span style="color:#010409;--shiki-dark:#E1E4E8">); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Return part of a string</span></span></code></pre>
+<h3 id="declaring-an-array">Declaring an Array</h3>
+<p>Indexed Array</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$arr </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#512598;--shiki-dark:#79B8FF"> array</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#032563;--shiki-dark:#9ECBFF">"John"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Doe"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Lorem"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Ipsum"</span><span style="color:#010409;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+<p>Associative Array</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$arr </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#512598;--shiki-dark:#79B8FF"> array</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#032563;--shiki-dark:#9ECBFF">"John"</span><span style="color:#A0111F;--shiki-dark:#F97583">=&gt;</span><span style="color:#032563;--shiki-dark:#9ECBFF">"10"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Doe"</span><span style="color:#A0111F;--shiki-dark:#F97583">=&gt;</span><span style="color:#032563;--shiki-dark:#9ECBFF">"200"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Doe"</span><span style="color:#A0111F;--shiki-dark:#F97583">=&gt;</span><span style="color:#032563;--shiki-dark:#9ECBFF">"3000"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Ipsum"</span><span style="color:#A0111F;--shiki-dark:#F97583">=&gt;</span><span style="color:#032563;--shiki-dark:#9ECBFF">"40000"</span><span style="color:#010409;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+<p>Multidimensional Arrays</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$arr </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#512598;--shiki-dark:#79B8FF"> array</span><span style="color:#010409;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">    array</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#032563;--shiki-dark:#9ECBFF">"John"</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">100</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">180</span><span style="color:#010409;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">    array</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#032563;--shiki-dark:#9ECBFF">"Doe"</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">150</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">130</span><span style="color:#010409;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">    array</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#032563;--shiki-dark:#9ECBFF">"Lorem"</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">500</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">200</span><span style="color:#010409;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">    array</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#032563;--shiki-dark:#9ECBFF">"Ipsum"</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">170</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">150</span><span style="color:#010409;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+<p>Declaring array with short syntax</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$arr </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> [</span><span style="color:#032563;--shiki-dark:#9ECBFF">"John"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Doe"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Lorem"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Ipsum"</span><span style="color:#010409;--shiki-dark:#E1E4E8">]; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Indexed Array</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$arr </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> [</span><span style="color:#032563;--shiki-dark:#9ECBFF">"John"</span><span style="color:#A0111F;--shiki-dark:#F97583">=&gt;</span><span style="color:#032563;--shiki-dark:#9ECBFF">"10"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Doe"</span><span style="color:#A0111F;--shiki-dark:#F97583">=&gt;</span><span style="color:#032563;--shiki-dark:#9ECBFF">"200"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Doe"</span><span style="color:#A0111F;--shiki-dark:#F97583">=&gt;</span><span style="color:#032563;--shiki-dark:#9ECBFF">"3000"</span><span style="color:#010409;--shiki-dark:#E1E4E8">, </span><span style="color:#032563;--shiki-dark:#9ECBFF">"Ipsum"</span><span style="color:#A0111F;--shiki-dark:#F97583">=&gt;</span><span style="color:#032563;--shiki-dark:#9ECBFF">"40000"</span><span style="color:#010409;--shiki-dark:#E1E4E8">]; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Associative Array</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$arr </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> [</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    [</span><span style="color:#032563;--shiki-dark:#9ECBFF">"John"</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">100</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">180</span><span style="color:#010409;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    [</span><span style="color:#032563;--shiki-dark:#9ECBFF">"Doe"</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">150</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">130</span><span style="color:#010409;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    [</span><span style="color:#032563;--shiki-dark:#9ECBFF">"Lorem"</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">500</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">200</span><span style="color:#010409;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    [</span><span style="color:#032563;--shiki-dark:#9ECBFF">"Ipsum"</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">170</span><span style="color:#010409;--shiki-dark:#E1E4E8">,</span><span style="color:#023B95;--shiki-dark:#79B8FF">150</span><span style="color:#010409;--shiki-dark:#E1E4E8">], </span><span style="color:#59636E;--shiki-dark:#6A737D">// You can have a "," at the end without throwing syntax errors</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">];</span></span></code></pre>
+<p>Sorting an Array</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">sort</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Sort arrays in ascending order.</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">rsort</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Sort arrays in descending order.</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">asort</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Sort associative arrays in ascending order, according to the value.</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">ksort</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Sort associative arrays in ascending order, according to the key.</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">arsort</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Sort associative arrays in descending order, according to the value.</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#79B8FF">krsort</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr); </span><span style="color:#59636E;--shiki-dark:#6A737D">// Sort associative arrays in descending order, according to the key.</span></span></code></pre>
+<h3 id="conditions">Conditions</h3>
+<p>If/Elseif/Else</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">if</span><span style="color:#010409;--shiki-dark:#E1E4E8">($i </span><span style="color:#A0111F;--shiki-dark:#F97583">&gt;</span><span style="color:#023B95;--shiki-dark:#79B8FF"> 10</span><span style="color:#010409;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">} </span><span style="color:#A0111F;--shiki-dark:#F97583">elseif</span><span style="color:#010409;--shiki-dark:#E1E4E8">( $i </span><span style="color:#A0111F;--shiki-dark:#F97583">&gt;</span><span style="color:#023B95;--shiki-dark:#79B8FF"> 100</span><span style="color:#010409;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">} </span><span style="color:#A0111F;--shiki-dark:#F97583">else</span><span style="color:#010409;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>Ternary</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$string </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $state </span><span style="color:#A0111F;--shiki-dark:#F97583">==</span><span style="color:#032563;--shiki-dark:#9ECBFF"> 'Running'</span><span style="color:#A0111F;--shiki-dark:#F97583"> ?</span><span style="color:#032563;--shiki-dark:#9ECBFF"> 'He is running'</span><span style="color:#A0111F;--shiki-dark:#F97583"> :</span><span style="color:#032563;--shiki-dark:#9ECBFF"> 'I don</span><span style="color:#A0111F;--shiki-dark:#79B8FF">\'</span><span style="color:#032563;--shiki-dark:#9ECBFF">t know'</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+<p>Null coalescing</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$string </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $startDate </span><span style="color:#A0111F;--shiki-dark:#F97583">??</span><span style="color:#032563;--shiki-dark:#9ECBFF"> ''</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+<p>Ways of looping</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">continue</span><span style="color:#010409;--shiki-dark:#E1E4E8">; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Skip current iter</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">break</span><span style="color:#010409;--shiki-dark:#E1E4E8">; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Exit loop</span></span></code></pre>
+<p>Foreach</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">foreach</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr </span><span style="color:#A0111F;--shiki-dark:#F97583">as</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $key </span><span style="color:#A0111F;--shiki-dark:#F97583">=&gt;</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $value) {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    $key </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $key;</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    $value </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $value;</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>For</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">for</span><span style="color:#010409;--shiki-dark:#E1E4E8">($i </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#023B95;--shiki-dark:#79B8FF"> 0</span><span style="color:#010409;--shiki-dark:#E1E4E8">; $i </span><span style="color:#A0111F;--shiki-dark:#F97583">&lt;</span><span style="color:#512598;--shiki-dark:#79B8FF"> count</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr); $i</span><span style="color:#A0111F;--shiki-dark:#F97583">++</span><span style="color:#010409;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    $key </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $i;</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    $value </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $arr[$i];</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>While</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$i </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#023B95;--shiki-dark:#79B8FF"> 0</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">while</span><span style="color:#010409;--shiki-dark:#E1E4E8">($i </span><span style="color:#A0111F;--shiki-dark:#F97583">&lt;</span><span style="color:#512598;--shiki-dark:#79B8FF"> count</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr) </span><span style="color:#A0111F;--shiki-dark:#F97583">-</span><span style="color:#023B95;--shiki-dark:#79B8FF"> 1</span><span style="color:#010409;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    $key </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $i;</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    $value </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $arr[$i];</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>Do while</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$i </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#023B95;--shiki-dark:#79B8FF"> 0</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">do</span><span style="color:#010409;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    $key </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $i;</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    $value </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $arr[$i];</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">} </span><span style="color:#A0111F;--shiki-dark:#F97583">while</span><span style="color:#010409;--shiki-dark:#E1E4E8">($i </span><span style="color:#A0111F;--shiki-dark:#F97583">&lt;</span><span style="color:#512598;--shiki-dark:#79B8FF"> count</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr));</span></span></code></pre>
+<p>Switch</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">switch</span><span style="color:#010409;--shiki-dark:#E1E4E8">($arr) {</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    case</span><span style="color:#023B95;--shiki-dark:#79B8FF"> 1</span><span style="color:#010409;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">        break</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    case</span><span style="color:#023B95;--shiki-dark:#79B8FF"> 2</span><span style="color:#010409;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">        break</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    case</span><span style="color:#023B95;--shiki-dark:#79B8FF"> 3</span><span style="color:#010409;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">        break</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    default</span><span style="color:#010409;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<h3 id="global-variables">Global variables</h3>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$_SERVER; </span><span style="color:#59636E;--shiki-dark:#6A737D">// SERVER variables</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$_GET; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Query params</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$_POST; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Post fields</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$_REQUEST; </span><span style="color:#59636E;--shiki-dark:#6A737D">// GET and POST together</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$GLOBALS; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Array of global variables</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$_SESSION; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Browser session</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$_FILES; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Array of files that are sent in request</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$_COOKIE; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Array of cookies sent in request</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$_ENV; </span><span style="color:#59636E;--shiki-dark:#6A737D">// php.ini options</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$argv; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Array of terminal arguments (filename included)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">$argc; </span><span style="color:#59636E;--shiki-dark:#6A737D">// Number of arguments passed into terminal</span></span></code></pre>
+<h3 id="functions">Functions</h3>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D"> // Simple function</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> name</span><span style="color:#010409;--shiki-dark:#E1E4E8">($parameter);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D"> // Function with return type (void, int, float, string, array, object, mixed)</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> name</span><span style="color:#010409;--shiki-dark:#E1E4E8">($parameter) </span><span style="color:#A0111F;--shiki-dark:#F97583">:</span><span style="color:#A0111F;--shiki-dark:#F97583"> void</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D"> // Function with optional parameter</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> name</span><span style="color:#010409;--shiki-dark:#E1E4E8">($parameter </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#032563;--shiki-dark:#9ECBFF"> ''</span><span style="color:#010409;--shiki-dark:#E1E4E8">) </span><span style="color:#A0111F;--shiki-dark:#F97583">:</span><span style="color:#A0111F;--shiki-dark:#F97583"> string</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D"> // Function with typed parameter (? means "can be null")</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> name</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#A0111F;--shiki-dark:#F97583">?string</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $parameter) </span><span style="color:#A0111F;--shiki-dark:#F97583">:</span><span style="color:#A0111F;--shiki-dark:#F97583"> ?string</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D"> // Function with union types (PHP &gt;= 8.0)</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> name</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#A0111F;--shiki-dark:#F97583">int</span><span style="color:#010409;--shiki-dark:#E1E4E8">|</span><span style="color:#A0111F;--shiki-dark:#F97583">string</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $parameter1, </span><span style="color:#A0111F;--shiki-dark:#F97583">array</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $parameter2) </span><span style="color:#A0111F;--shiki-dark:#F97583">:</span><span style="color:#A0111F;--shiki-dark:#F97583"> int</span><span style="color:#010409;--shiki-dark:#E1E4E8">|</span><span style="color:#A0111F;--shiki-dark:#F97583">string</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D"> // Function call</span></span>
+<span class="line"><span style="color:#512598;--shiki-dark:#B392F0"> name</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#032563;--shiki-dark:#9ECBFF">'my_parameter'</span><span style="color:#010409;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D"> // Null safe operator (PHP &gt;= 8.0)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8"> $myObject</span><span style="color:#A0111F;--shiki-dark:#F97583">?-&gt;</span><span style="color:#512598;--shiki-dark:#B392F0">getName</span><span style="color:#010409;--shiki-dark:#E1E4E8">()</span><span style="color:#A0111F;--shiki-dark:#F97583">?-&gt;</span><span style="color:#512598;--shiki-dark:#B392F0">startWith</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#032563;--shiki-dark:#9ECBFF">'A'</span><span style="color:#010409;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+<h3 id="class">Class</h3>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">class</span><span style="color:#702C00;--shiki-dark:#B392F0"> NormalClass</span><span style="color:#A0111F;--shiki-dark:#F97583"> extends</span><span style="color:#023B95;--shiki-dark:#B392F0"> AbstractClassName</span><span style="color:#A0111F;--shiki-dark:#F97583"> implements</span><span style="color:#023B95;--shiki-dark:#B392F0"> InterfaceName</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    use</span><span style="color:#023B95;--shiki-dark:#79B8FF"> TraitName</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    // --&gt; PROPERTY TYPES &lt;--</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Public property, everyone can access this property. </span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@var</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $property;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Private property, only this instance can access this property.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@var</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    private</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $property;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Protected property, this instance and children can access this property.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@var</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    protected</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $property;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Static property, is the same for all instances of this class.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@var</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    static</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $property;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    // --&gt; FUNCTION TYPES &lt;--</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Public function, everyone can access this function.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> publicFunction</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#023B95;--shiki-dark:#79B8FF">Type</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $var </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#023B95;--shiki-dark:#79B8FF"> null</span><span style="color:#010409;--shiki-dark:#E1E4E8">)</span><span style="color:#A0111F;--shiki-dark:#F97583">:</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Private function, only this instance can access this function.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    private</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> privateFunction</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#023B95;--shiki-dark:#79B8FF">Type</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $var </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#023B95;--shiki-dark:#79B8FF"> null</span><span style="color:#010409;--shiki-dark:#E1E4E8">)</span><span style="color:#A0111F;--shiki-dark:#F97583">:</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Protected function, this instance and children can access this function.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    protected</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> protectedFunction</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#023B95;--shiki-dark:#79B8FF">Type</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $var </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#023B95;--shiki-dark:#79B8FF"> null</span><span style="color:#010409;--shiki-dark:#E1E4E8">)</span><span style="color:#A0111F;--shiki-dark:#F97583">:</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    </span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Static function, doesn't need an instance to be executed.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> static</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> staticFunction</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#023B95;--shiki-dark:#79B8FF">Type</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $var </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#023B95;--shiki-dark:#79B8FF"> null</span><span style="color:#010409;--shiki-dark:#E1E4E8">)</span><span style="color:#A0111F;--shiki-dark:#F97583">:</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    // --&gt; MAGIC METHODS &lt;--</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Gets triggered on creating a new class instance</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.decon.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> void</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __construct</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#023B95;--shiki-dark:#79B8FF">Type</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $var </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#023B95;--shiki-dark:#79B8FF"> null</span><span style="color:#010409;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Gets triggered on destruction of a class instance</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.decon.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> void</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __destruct</span><span style="color:#010409;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * __set() is run when writing data to inaccessible properties.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.overloading.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#A0111F;--shiki-dark:#F97583"> string</span><span style="color:#59636E;--shiki-dark:#6A737D"> name</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#A0111F;--shiki-dark:#F97583"> mixed</span><span style="color:#59636E;--shiki-dark:#6A737D"> value</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> void</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __set</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#A0111F;--shiki-dark:#F97583">string</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $name , </span><span style="color:#A0111F;--shiki-dark:#F97583">mixed</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $value)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * __get() is utilized for reading data from inaccessible properties.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.overloading.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#A0111F;--shiki-dark:#F97583"> string</span><span style="color:#59636E;--shiki-dark:#6A737D"> name</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> mixed</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __get</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#A0111F;--shiki-dark:#F97583">string</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $name)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * __isset() is triggered by calling isset() or empty() on inaccessible properties.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.overloading.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#A0111F;--shiki-dark:#F97583"> string</span><span style="color:#59636E;--shiki-dark:#6A737D"> name</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> bool</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __isset</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#A0111F;--shiki-dark:#F97583">string</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $name)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * __unset() is invoked when unset() is used on inaccessible properties.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.overloading.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#A0111F;--shiki-dark:#F97583"> string</span><span style="color:#59636E;--shiki-dark:#6A737D"> name</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> void</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __unset</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#A0111F;--shiki-dark:#F97583">string</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $name)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * __call is triggered when invoking inaccessible methods in an object context.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.overloading.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#A0111F;--shiki-dark:#F97583"> string</span><span style="color:#59636E;--shiki-dark:#6A737D"> name</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#A0111F;--shiki-dark:#F97583"> array</span><span style="color:#59636E;--shiki-dark:#6A737D"> arguments</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> mixed</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __call</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#A0111F;--shiki-dark:#F97583">string</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $name, </span><span style="color:#A0111F;--shiki-dark:#F97583">array</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $arguments)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * __callStatic() is triggered when invoking inaccessible methods in a static context.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.overloading.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#A0111F;--shiki-dark:#F97583"> string</span><span style="color:#59636E;--shiki-dark:#6A737D"> name</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#A0111F;--shiki-dark:#F97583"> array</span><span style="color:#59636E;--shiki-dark:#6A737D"> arguments</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> mixed</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> static</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __callStatic</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#A0111F;--shiki-dark:#F97583">string</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $name, </span><span style="color:#A0111F;--shiki-dark:#F97583">array</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $arguments)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.magic.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> array</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __sleep</span><span style="color:#010409;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.magic.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> void</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __wakeup</span><span style="color:#010409;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.magic.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> string</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __toString</span><span style="color:#010409;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.magic.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> mixed</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __invoke</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#023B95;--shiki-dark:#79B8FF">Type</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $var </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#023B95;--shiki-dark:#79B8FF"> null</span><span style="color:#010409;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.magic.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#A0111F;--shiki-dark:#F97583"> array</span><span style="color:#59636E;--shiki-dark:#6A737D"> properties</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> object</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> static</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __set_state</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#A0111F;--shiki-dark:#F97583">array</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $properties)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * https://php.net/manual/en/language.oop5.magic.php</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#A0111F;--shiki-dark:#F97583"> array</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#79B8FF"> __debugInfo</span><span style="color:#010409;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>Every class that has implemented this interface need to have the same functions.</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">interface</span><span style="color:#702C00;--shiki-dark:#B392F0"> InterfaceName</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> FunctionName</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#023B95;--shiki-dark:#79B8FF">Type</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $var </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#023B95;--shiki-dark:#79B8FF"> null</span><span style="color:#010409;--shiki-dark:#E1E4E8">)</span><span style="color:#A0111F;--shiki-dark:#F97583">:</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>Combination of class and interface.</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">abstract</span><span style="color:#A0111F;--shiki-dark:#F97583"> class</span><span style="color:#702C00;--shiki-dark:#B392F0"> AbstractClassName</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Classes extending this abstract class need to have this function.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@return</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    abstract</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> abstractFunction</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#023B95;--shiki-dark:#79B8FF">Type</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $var </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#023B95;--shiki-dark:#79B8FF"> null</span><span style="color:#010409;--shiki-dark:#E1E4E8">)</span><span style="color:#A0111F;--shiki-dark:#F97583">:</span><span style="color:#023B95;--shiki-dark:#79B8FF"> Type</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>Basic Implementation of LoggerAwareInterface.</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">trait</span><span style="color:#702C00;--shiki-dark:#B392F0"> LoggerAwareTrait</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * The logger instance.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     *</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@var</span><span style="color:#023B95;--shiki-dark:#79B8FF"> LoggerInterface</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    protected</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $logger;</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Sets a logger.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     *</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * </span><span style="color:#A0111F;--shiki-dark:#F97583">@param</span><span style="color:#023B95;--shiki-dark:#79B8FF"> LoggerInterface</span><span style="color:#59636E;--shiki-dark:#6A737D"> $logger</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    public</span><span style="color:#A0111F;--shiki-dark:#F97583"> function</span><span style="color:#512598;--shiki-dark:#B392F0"> setLogger</span><span style="color:#010409;--shiki-dark:#E1E4E8">(</span><span style="color:#023B95;--shiki-dark:#79B8FF">LoggerInterface</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $logger)</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#023B95;--shiki-dark:#79B8FF">        $this</span><span style="color:#A0111F;--shiki-dark:#F97583">-&gt;</span><span style="color:#010409;--shiki-dark:#E1E4E8">logger </span><span style="color:#A0111F;--shiki-dark:#F97583">=</span><span style="color:#010409;--shiki-dark:#E1E4E8"> $logger;</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>Example with use of LoggerAwareTrait.</p>
+<pre class="astro-code astro-code-themes github-light-high-contrast github-dark" style="background-color:#ffffff;--shiki-dark-bg:#24292e;color:#010409;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="php"><code><span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">class</span><span style="color:#702C00;--shiki-dark:#B392F0"> ClassWithLogger</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">    /**</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     * Use the LoggerAwareTrait in this class.</span></span>
+<span class="line"><span style="color:#59636E;--shiki-dark:#6A737D">     */</span></span>
+<span class="line"><span style="color:#A0111F;--shiki-dark:#F97583">    use</span><span style="color:#023B95;--shiki-dark:#79B8FF"> LoggerAwareTrait</span><span style="color:#010409;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#010409;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>Originated from <a href="https://github.com/LeCoupa/awesome-cheatsheets">github</a></p>
+</div><section class="comments" aria-label="Comments" data-giscus="{&quot;repo&quot;:&quot;stanhatk/stanhatk.github.io&quot;,&quot;repoId&quot;:&quot;R_kgDOLyWGog&quot;,&quot;category&quot;:&quot;General&quot;,&quot;categoryId&quot;:&quot;DIC_kwDOLyWGos4Ce5C5&quot;}"><noscript>Turn on JavaScript to read and write comments.</noscript></section><script type="module">var e=document.querySelector(`.comments`),t=JSON.parse(e.dataset.giscus),n=()=>document.documentElement.dataset.theme===`dark`?`dark`:`light`,r={"data-repo":t.repo,"data-repo-id":t.repoId,"data-category":t.category,"data-category-id":t.categoryId,"data-mapping":`title`,"data-strict":`1`,"data-reactions-enabled":`1`,"data-emit-metadata":`0`,"data-input-position":`bottom`,"data-theme":n(),"data-lang":`en`,"data-loading":`lazy`,crossorigin:`anonymous`},i=document.createElement(`script`);i.src=`https://giscus.app/client.js`,i.async=!0,Object.entries(r).forEach(([e,t])=>i.setAttribute(e,t)),e.append(i),document.addEventListener(`themechange`,()=>{document.querySelector(`iframe.giscus-frame`)?.contentWindow?.postMessage({giscus:{setConfig:{theme:n()}}},`https://giscus.app`)});</script></article></main><footer class="site-footer"><div class="wrap"><p>Feel free to reach me anywhere.</p><ul><li><a href="mailto:stan.hatk@gmail.com">Email</a></li><li><a href="https://wa.me/380994707479">WhatsApp</a></li><li><a href="https://github.com/stanhatk">GitHub</a></li><li><a href="https://www.linkedin.com/in/stan-hatko/">LinkedIn</a></li><li><a href="https://gitlab.com/stanhatk">GitLab</a></li></ul><small>© 2027 Stan Hatko</small></div></footer><script type="module">var e=document.documentElement;document.querySelector(`.theme-toggle`)?.addEventListener(`click`,()=>{let t=e.dataset.theme===`dark`?`light`:`dark`;e.dataset.theme=t;try{localStorage.setItem(`theme`,t)}catch{}document.dispatchEvent(new CustomEvent(`themechange`,{detail:t}))});</script><script>if (location.hostname === "stanhatk.github.io") {
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "G-RYLP177T5W");
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=G-RYLP177T5W";
+  document.head.append(tag);
+}</script></body></html>
