@@ -143,5 +143,10 @@
     "name": "Colombia",
     "lon": -74.297333,
     "lat": 4.570868
+  },
+  {
+    "name": "Buenos Aires, Argentina",
+    "lon": -58.381592,
+    "lat": -34.603722
   }
 ]

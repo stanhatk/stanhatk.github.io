@@ -1,6 +1,6 @@
 export const site = {
   name: "Stan Hatko",
-  description: "Portfolio and journal of Stan Hatko, a full-stack software engineer from Ukraine.",
+  description: "Portfolio and journal of Stan Hatko, a Ukrainian software engineer coming back to electronics.",
   email: "stan.hatk@gmail.com",
   repo: "stanhatk/stanhatk.github.io",
   googleAnalytics: "G-RYLP177T5W",

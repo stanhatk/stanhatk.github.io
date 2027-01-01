@@ -4,7 +4,8 @@ import { social } from "../data/site";
 import { landDots, mapSize, project } from "../lib/map";
 
 const dots = landDots();
-const pins = places.map(({ name, lon, lat }) => ({ name, ...project(lon, lat) }));
+const pins = places.map(({ name, lon, lat }) => ({ name, lat, ...project(lon, lat) }));
+const headline = "Engineering background, electronics future";
 const sides = ["day", "night"] as const;
 ---
 
@@ -14,18 +15,25 @@ const sides = ["day", "night"] as const;
       <div class="mesh" aria-hidden="true" />
       <svg class="map" viewBox={`0 0 ${mapSize.width} ${mapSize.height}`} aria-hidden="true">
         <path class="land" d={dots} />
-        {pins.map(({ name, x, y }) => (
+        {pins.map(({ name, lat, x, y }) => (
           <g class="pin" transform={`translate(${x} ${y})`}>
             <circle class="halo" r="7" />
             <circle class="core" r="2.1" />
-            <text y="-10">{name}</text>
+            {/* Southern pins sit level with the buttons, so their names go to the right. */}
+            {lat < -20 ? (
+              <text class="beside" x="11" y="4.5">
+                {name}
+              </text>
+            ) : (
+              <text y="-10">{name}</text>
+            )}
           </g>
         ))}
       </svg>
       <div class="wrap copy">
-        {side === "day" ? <h1>Stan Hatko builds web&nbsp;apps on the move</h1> : <p class="h1">Stan Hatko builds web&nbsp;apps on the move</p>}
+        {side === "day" ? <h1>{headline}</h1> : <p class="h1">{headline}</p>}
         <p class="lead">
-          Full-stack software engineer from Ukraine, living a nomadic life. The bright dots are the {places.length} countries on my travel map.
+          I’m Stan Hatko, a Ukrainian software engineer. After more than ten years in software engineering, I’m coming back to electronics.
         </p>
       </div>
     </div>
@@ -165,6 +173,9 @@ const sides = ["day", "night"] as const;
     opacity: 0;
     pointer-events: none;
   }
+  .pin .beside {
+    text-anchor: start;
+  }
   .pin:hover text {
     opacity: 1;
   }
@@ -206,10 +217,29 @@ const sides = ["day", "night"] as const;
   .actions a {
     pointer-events: auto;
   }
+  /* Bottom right is open ocean and Australia, so the buttons cover no pins there. */
+  @media (min-width: 48rem) {
+    .actions {
+      justify-content: flex-end;
+    }
+  }
+  @media (max-width: 75rem) {
+    .map {
+      bottom: 0;
+    }
+  }
   @media (max-width: 47.99rem) {
     .map {
       left: 42%;
-      bottom: 6%;
+      bottom: 10%;
+    }
+  }
+  @media (max-width: 22rem) {
+    .hero {
+      min-height: 44rem;
+    }
+    .map {
+      bottom: 4%;
     }
   }
   .divider {

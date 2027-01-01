@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { title, description = site.description, image = portrait, type = "website", progress = false, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Full-stack software engineer`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Engineering background, electronics future`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const preview = await getImage({ src: image, width: 1200, format: "jpg" });
 const previewUrl = new URL(preview.src, Astro.site).href;
@@ -30,7 +30,7 @@ const person = {
   "@type": "Person",
   name: site.name,
   url: Astro.site?.href,
-  jobTitle: "Full-stack software engineer",
+  jobTitle: "Software engineer",
   sameAs: social.filter((s) => s.href.startsWith("https://") && s.label !== "WhatsApp").map((s) => s.href),
 };
 

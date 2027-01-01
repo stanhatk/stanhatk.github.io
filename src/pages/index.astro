@@ -4,6 +4,7 @@ import portrait from "../assets/portrait.jpg";
 import Hero from "../components/Hero.astro";
 import PostList from "../components/PostList.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import places from "../data/places.json";
 import { toolbox } from "../data/site";
 import Base from "../layouts/Base.astro";
 import { getPosts, getProjects } from "../lib/content";
@@ -49,8 +50,8 @@ const posts = (await getPosts()).slice(0, 3);
           I love <a href="/blog/tag/javascript/">JavaScript</a>, and I come from a <a href="/blog/tag/php/">PHP</a> background.
         </p>
         <p>
-          When I’m not coding, usually on weekends, you can find me visiting <a href="/blog/tag/wanders/">places around the globe</a>. I believe in
-          people, and I strive to be a good particle of the world.
+          When I’m not coding, usually on weekends, you can find me visiting <a href="/blog/tag/wanders/">places around the globe</a>. The bright dots
+          on the map above are the {places.length} countries on my travel map. I believe in people, and I strive to be a good particle of the world.
         </p>
         <p class="motto">Life is short, and sometimes steep. Do what you dream about, live as you feel it.</p>
       </div>
